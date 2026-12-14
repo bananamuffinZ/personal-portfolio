@@ -1,23 +1,463 @@
+/* Sezja portfolio — shared styles, components and responsive rules. */
 
-:root{--paper:#f8f6f1;--ink:#252525;--sage:#68745f;--sand:#ded8ce;--line:#d6d1c8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 Inter,Arial,sans-serif}main,header,footer{max-width:1160px;margin:auto;padding:0 40px}header{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}a{color:inherit;text-decoration:none}a:hover{color:var(--sage)}a:focus-visible{outline:2px solid var(--sage);outline-offset:5px}.logo{font:500 38px 'Cormorant Garamond',Georgia,serif}nav{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.05;margin:0}h1{font-size:clamp(52px,7vw,96px);letter-spacing:-.045em}h2{font-size:clamp(40px,5vw,64px)}h3{font-size:32px}em{color:var(--sage);font-weight:400}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#62685b}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center;padding:85px 0}.hero p{max-width:480px;color:#595951}.portrait{aspect-ratio:3/4;background:#e6e1d7;display:grid;place-items:center;text-align:center;color:#68645c;padding:25px}.portrait img{width:100%;height:100%;object-fit:cover}.link{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:4px;font-weight:500;font-size:13px}section{border-top:1px solid var(--line);padding:65px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:18px 0 32px}.section-head p{max-width:390px;margin:0;color:#595951}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}.art{aspect-ratio:16/10;background:#e2e5db;display:grid;place-items:center;margin-bottom:20px}.art.sand{background:#e8dfd3}.art svg{width:70%;height:70%}.item p{color:#595951;margin:10px 0}.tag{font-size:11px;letter-spacing:.08em;color:#62685b;text-transform:uppercase}.timeline{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}.timeline p{margin:0;color:#595951}.creative .art{background:#ded8ce;color:#625e55;font:italic 35px 'Cormorant Garamond',Georgia,serif}.contact{text-align:center;padding:80px 0}.contact p{margin:20px auto;max-width:500px}footer{border-top:1px solid var(--line);padding-top:22px;padding-bottom:22px;font-size:12px;color:#62685b;display:flex;justify-content:space-between}@media(max-width:700px){main,header,footer{padding-left:22px;padding-right:22px}header{align-items:start;gap:15px}nav{gap:10px 15px;justify-content:flex-end}.hero{grid-template-columns:1fr;gap:30px;padding:48px 0}.portrait{aspect-ratio:4/3}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.timeline{grid-template-columns:1fr;gap:8px}section{padding:45px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Design tokens and global defaults */
 
-.portrait{padding:0;overflow:hidden}.portrait img{object-position:50% 42%}.art{overflow:hidden}.art img{width:100%;height:100%;object-fit:contain;min-height:0}.art.map{background:#e8e4dd}.art.map img{padding:12px}.art.brand{background:#fff}.art.brand img{padding:24px}.art.game img{object-fit:cover}.experience{border-bottom:1px solid var(--line);padding-bottom:28px}.company{font-size:15px;font-weight:600;margin:0 0 12px;color:var(--sage)}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover}.gallery figure{margin:0}.signature{text-align:center;font:italic 42px Cormorant Garamond,Georgia,serif;color:var(--sage);margin:35px 0 0}.game-row{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;margin-top:35px;padding-top:30px;border-top:1px solid var(--line)}.contact-links{display:flex;justify-content:center;gap:28px}.team{width:100%;max-width:240px;aspect-ratio:4/3;object-fit:cover;object-position:center 35%}.qualification{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:30px}@media(max-width:700px){.game-row{grid-template-columns:1fr}.gallery{gap:8px}.qualification{align-items:start;flex-direction:column}.portrait{aspect-ratio:3/4}.signature{font-size:34px}}
+:root {
+  --paper: #f8f6f1;
+  --ink: #252525;
+  --sage: #4f6050;
+  --sand: #ded8ce;
+  --line: #d6d1c8;
+}
 
-/* Subtle editorial hover motion */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #work .item, .gallery figure, .portrait, .team {
-    transition: transform 280ms ease, filter 280ms ease;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.75 Inter,Arial,sans-serif;
+}
+
+main,header,footer {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 40px;
+}
+
+/* Header and navigation */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--sage);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 5px;
+}
+
+.logo {
+  font: 500 38px "Cormorant Garamond",Georgia,serif;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+/* Typography */
+
+h1,h2,h3 {
+  font-family: "Cormorant Garamond",Georgia,serif;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(52px,7vw,96px);
+  letter-spacing: -.045em;
+}
+
+h2 {
+  font-size: clamp(40px,5vw,64px);
+}
+
+h3 {
+  font-size: 32px;
+}
+
+em {
+  color: var(--sage);
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #62685b;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  align-items: center;
+  padding: 85px 0;
+}
+
+.hero p {
+  max-width: 480px;
+  color: #595951;
+}
+
+.portrait {
+  aspect-ratio: 3/4;
+  background: #e6e1d7;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #68645c;
+  padding: 0;
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.link {
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.section-head h2 {
+  margin: 0;
+  max-width: none;
+}
+
+.section-head p {
+  margin: 0;
+  max-width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.art {
+  aspect-ratio: 16/10;
+  background: #e2e5db;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.item p {
+  color: #595951;
+  margin: 10px 0;
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: #62685b;
+  text-transform: uppercase;
+}
+
+.contact {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.contact p {
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  padding-bottom: 22px;
+  font-size: 12px;
+  color: #62685b;
+  display: flex;
+  justify-content: space-between;
+}
+
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  min-width: 0;
+}
+
+.art.map {
+  background: #e8e4dd;
+}
+
+.art.map img {
+  padding: 12px;
+}
+
+.art.brand {
+  background: #fff;
+}
+
+.art.brand img {
+  padding: 24px;
+}
+
+.art.game img {
+  object-fit: cover;
+}
+
+.experience {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.company {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--sage);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  height: auto;
+  display: block;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.signature {
+  text-align: center;
+  font: italic 42px Cormorant Garamond,Georgia,serif;
+  color: var(--sage);
+  margin: 35px 0 0;
+}
+
+.game-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 30px;
+  align-items: center;
+  margin-top: 35px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.company-logo {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.company-logo img {
+  width: 160px;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.experience .item {
+  padding: 16px 18px 20px;
+  border-radius: 4px;
+}
+
+.experience .item .company {
+  margin-top: 0;
+}
+
+/* Section spacing */
+
+section:not(.hero) {
+  border-top: 1px solid var(--line);
+  padding: 65px 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Responsive layout and motion preferences */
+
+@media (max-width: 700px) {
+  main,header,footer {
+    padding-left: 22px;
+    padding-right: 22px;
   }
-  #work .item .art { transition: box-shadow 280ms ease; }
-  #work .item:hover { transform: translateY(-6px); }
-  #work .item:hover .art { box-shadow: 0 10px 24px rgba(37,37,37,.10); }
-  .gallery figure:hover, .portrait:hover, .team:hover {
-    transform: translateY(-5px);
-    filter: drop-shadow(0 8px 10px rgba(37,37,37,.12));
+
+  /* Header and navigation */
+
+  header {
+    align-items: start;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 10px 15px;
+    justify-content: flex-end;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 48px 0;
+  }
+
+  .portrait {
+    aspect-ratio: 3/4;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-head p {
+    margin-top: 14px;
+  }
+
+  .game-row {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    gap: 8px;
+  }
+
+  .signature {
+    font-size: 34px;
+  }
+
+  section:not(.hero) {
+    padding: 45px 0;
   }
 }
 
-/* Company branding and experience hover */
-.experience{border-bottom:0;padding-bottom:0}.company-logo{height:112px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:16px}.company-logo img{width:160px;height:100%;object-fit:contain;object-position:left center}.experience .item{padding:16px 18px 20px;border-radius:4px}.experience .item .company{margin-top:0}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.experience .item{transition:transform 280ms ease,box-shadow 280ms ease}.experience .item:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(37,37,37,.10)}}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #work .item, .gallery figure, .portrait {
+    transition: transform 280ms ease, filter 280ms ease;
+  }
+
+  #work .item .art {
+    transition: box-shadow 280ms ease;
+  }
+
+  #work .item:hover {
+    transform: translateY(-6px);
+  }
+
+  #work .item:hover .art {
+    box-shadow: 0 10px 24px rgba(37,37,37,.10);
+  }
+
+  .gallery figure:hover, .portrait:hover {
+    transform: translateY(-5px);
+    filter: drop-shadow(0 8px 10px rgba(37,37,37,.12));
+  }
+
+  .experience .item {
+    transition: transform 280ms ease,box-shadow 280ms ease;
+  }
+
+  .experience .item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(37,37,37,.10);
+  }
+}
+
+/* Personalized hero and company wordmark */
+.hero-name {
+  font-family: "Carattere", cursive;
+  font-size: 1.25em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--sage);
+  white-space: nowrap;
+}
+.company-wordmark {
+  font: 500 32px "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+}
+.hero > div { min-width: 0; }
+.portrait { width: 100%; max-width: 420px; justify-self: center; }
+
+.company-image,
+.experience .item img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 16px;
+}
+
+.company-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+}
