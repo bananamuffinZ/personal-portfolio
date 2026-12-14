@@ -1,2 +1,2 @@
-# github.io
-Personal portfolio. Technology, professional journey and creative pursuits.
+# Sezja portfolio
+Copy index.html, style.css and the assets folder into your existing GitHub repository root (not .vscode). Back up your old files first. In VS Code terminal run `python3 -m http.server 8000` and open http://localhost:8000. Stop with Ctrl+C. When satisfied, commit and push to GitHub. Company logos are included. Google Fonts requires internet; local fallback fonts are included in CSS. Otter Run cover is a composite, not a gameplay screenshot.
