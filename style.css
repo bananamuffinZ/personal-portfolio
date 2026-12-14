@@ -257,14 +257,38 @@ footer {
 
 .gallery img {
   width: 100%;
-  aspect-ratio: 3/4;
-  object-fit: cover;
   height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
 .gallery figure {
   margin: 0;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.gallery figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Individual photo positioning */
+
+.gallery figure:nth-child(1) img {
+  object-position: 65% center;
+}
+
+.gallery figure:nth-child(2) img {
+  object-position: center 65%;
+}
+
+.gallery figure:nth-child(3) img {
+  object-position: center 75%;
 }
 
 .signature {
